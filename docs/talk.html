@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="sitenav"><div class="wrap"><a class="brand" href="index.html">All Code Is Slop</a><a class="pg" href="index.html">總覽</a><a class="pg" href="lauren.html">人物與信任</a><a class="pg on" href="talk.html">演講重點</a><a class="pg" href="tibo-14.html">14 條清單</a><a class="pg" href="pstack.html">pstack 開源</a><a class="pg" href="roadmap.html">優化步驟</a><a class="pg" href="ui-verify.html">UI 驗證實作</a></div></div>
+<div class="sitenav"><div class="wrap"><a class="brand" href="index.html">All Code Is Slop</a><a class="pg" href="index.html">總覽</a><a class="pg" href="lauren.html">人物與信任</a><a class="pg on" href="talk.html">演講重點</a><a class="pg" href="factory.html">工廠對談</a><a class="pg" href="tibo-14.html">14 條清單</a><a class="pg" href="pstack.html">pstack 開源</a><a class="pg" href="roadmap.html">優化步驟</a><a class="pg" href="ui-verify.html">UI 驗證實作</a></div></div>
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">AI Engineer Code Summit · 17 分鐘演講拆解</div>
@@ -111,6 +111,7 @@
     </tbody>
   </table>
   </div>
+  <p class="small">12 月與 Matt Palmer 的對談提出「金字塔 v2」，重點是拆解文字規則與人工審查為什麼貴：每輪注入、Eval、換模型重評、人的時薪、會被忘記。詳見 <a href="factory.html#cost">工廠對談 › 金字塔 v2</a>。</p>
   <h3>pstack 版：四層防線</h3>
   <figure class="fig">
     <svg viewBox="0 0 760 380" role="img" aria-label="四層防線：程式結構與架構、型別與靜態檢查、測試與狀態建模、文件與人工審查，越上層越確定越省 Token">
@@ -611,7 +612,7 @@ $ app screenshot proof.png</code></pre>
   <p class="small muted">講者坦承 Electron 有天花板（也在考慮用 Rust 重寫）。</p>
 
   <h3>外迴圈：不要自動化一個壞迴圈</h3>
-  <p>內迴圈產出的本來就是垃圾，接上自動觸發器只會用更貴的 Token 帳單批量生產更多垃圾。先依金字塔把內迴圈磨成高信任，再接 Grok Bot 外迴圈（X、Linear、Slack、Cron、監控告警）。</p>
+  <p>內迴圈產出的本來就是垃圾，接上自動觸發器只會用更貴的 Token 帳單批量生產更多垃圾。先依金字塔把內迴圈磨成高信任，再接 Grok Bot 外迴圈（X、Linear、Slack、Cron、監控告警）。「工廠 = 觸發器 + 迴圈」的定義，以及「產品還沒出貨就別蓋工廠」的順序，見 <a href="factory.html#loops">工廠對談</a>。</p>
   <figure class="fig">
     <svg viewBox="0 0 760 400" role="img" aria-label="三階段演進：先修好內迴圈，再接入 Grok Bot 共享外迴圈入口，最後成為自動化工廠；下方是發版後自動 Fuzz 並修復的實例">
       <defs><marker id="p9" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-acc"/></marker>
@@ -665,7 +666,7 @@ $ app screenshot proof.png</code></pre>
     <figcaption>重新繪製自演講「三階段演進」與「Grok Bot 外迴圈架構」。外迴圈入口連接 X、Linear、Slack、Cron 與監控告警（x.ai/bot）。</figcaption>
   </figure>
 </section>
-<div class="pager"><a href="lauren.html"><small>← 上一頁</small>人物與信任</a><a class="next" href="tibo-14.html"><small>下一頁 →</small>14 條清單</a></div>
+<div class="pager"><a href="lauren.html"><small>← 上一頁</small>人物與信任</a><a class="next" href="factory.html"><small>下一頁 →</small>工廠對談</a></div>
 </main>
 <footer><div class="wrap">資料來源：<br>
 ・<a href="https://zhuanlan.zhihu.com/p/2104561652888876670">Grok Bot 工程師土豆姐：所有程式碼都是垃圾（我的除外）— Ai學習的老章，知乎，2026-11-13</a><br>

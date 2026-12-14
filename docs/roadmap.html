@@ -7,7 +7,7 @@
 <link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
-<div class="sitenav"><div class="wrap"><a class="brand" href="index.html">All Code Is Slop</a><a class="pg" href="index.html">總覽</a><a class="pg" href="lauren.html">人物與信任</a><a class="pg" href="talk.html">演講重點</a><a class="pg" href="tibo-14.html">14 條清單</a><a class="pg" href="pstack.html">pstack 開源</a><a class="pg on" href="roadmap.html">優化步驟</a><a class="pg" href="ui-verify.html">UI 驗證實作</a></div></div>
+<div class="sitenav"><div class="wrap"><a class="brand" href="index.html">All Code Is Slop</a><a class="pg" href="index.html">總覽</a><a class="pg" href="lauren.html">人物與信任</a><a class="pg" href="talk.html">演講重點</a><a class="pg" href="factory.html">工廠對談</a><a class="pg" href="tibo-14.html">14 條清單</a><a class="pg" href="pstack.html">pstack 開源</a><a class="pg on" href="roadmap.html">優化步驟</a><a class="pg" href="ui-verify.html">UI 驗證實作</a></div></div>
 <header class="hero">
   <div class="wrap">
     <div class="eyebrow">落地路線圖 · 可勾選追蹤</div>
@@ -28,6 +28,8 @@
       <li><input type="checkbox" id="c0a"><label for="c0a">翻出最近兩週人工打回的 10 個 Agent PR，列出重複問題（跨模組 import、濫用副作用 Hook、硬編碼兜底…）</label></li>
       <li><input type="checkbox" id="c0b"><label for="c0b">逐項標記：這個問題能否用「架構 / Lint / 型別 / 測試」攔下？只有真的不行才進 AGENTS.md</label></li>
       <li><input type="checkbox" id="c0d"><label for="c0d">從最煩的重複工作下手，先自己手動走一遍，弄清楚「怎樣算做對」再交給 Agent</label></li>
+      <li><input type="checkbox" id="c0e"><label for="c0e">判斷迴圈信任度：一句短指令能否產出可直接合併的 PR？不能就是低信任迴圈，先別接任何觸發器（<a href="factory.html#loops">工廠對談</a>）</label></li>
+      <li><input type="checkbox" id="c0f"><label for="c0f">產品還沒出貨就先別蓋工廠：85% 就發，先手動跑回饋迴圈；檢查自己是否在演「生產力劇場」（整週都在調設定）（<a href="factory.html#product">做法</a>）</label></li>
       <li><input type="checkbox" id="c0c"><label for="c0c">量測基線：每週合入 PR 數、回滾率、人工 review 時數</label></li>
     </ul>
   </div></div>
@@ -60,6 +62,7 @@
       <li><input type="checkbox" id="c2f"><label for="c2f">把需要「微妙技巧」的 API（如 <code>useEffect</code>）封裝進底層，業務碼禁用</label></li>
       <li><input type="checkbox" id="c2h"><label for="c2h">把效能預算放進 CI：bundle 大小、首屏時間超標就讓建置失敗（tibo.dog：首次下載 &gt; 預算即 fail）</label></li>
       <li><input type="checkbox" id="c2i"><label for="c2i">UI 專屬 Lint：業務碼禁用 <code>useEffect</code>、禁止用 <code>setTimeout</code> 修閃爍，錯誤訊息附正確寫法（<a href="ui-verify.html#lint">設定範例</a>）</label></li>
+      <li><input type="checkbox" id="c2j"><label for="c2j">替每條 AGENTS.md 規則 / Skill 算成本（每輪注入、Eval、換模型重評、會被忘記）；反覆呼叫的 Skill 改成腳本或樣板產生器（<a href="factory.html#cost">金字塔 v2</a>）</label></li>
       <li><input type="checkbox" id="c2g"><label for="c2g">建立固定節奏：每糾正 Agent 一次 → 評估是否新增一條 Lint（7 → 167 就是這樣累積的）</label></li>
     </ul>
   </div></div>
@@ -84,6 +87,7 @@
       <li><input type="checkbox" id="c4g"><label for="c4g">修 UI Bug 一律「先重現（before 必須失敗）→ 根因 → 修 → after 必須通過」，PR 附對照表</label></li>
       <li><input type="checkbox" id="c4h"><label for="c4h">用 hook / CI 強制：改到 UI 檔案卻沒有新的通過證據，Agent 不能宣告完成、PR 不能合入（<a href="ui-verify.html#browser">hook 範例</a>）</label></li>
       <li><input type="checkbox" id="c4i"><label for="c4i">改動前先拍一輪視覺基準圖，之後做新舊比對抓跑版與閃爍</label></li>
+      <li><input type="checkbox" id="c4j"><label for="c4j">派工目標寫成可量測的數字（「等待降到 10 ms」而非「變快很多」），讓 Agent 自己量起點與終點</label></li>
       <li><input type="checkbox" id="c4c"><label for="c4c">規定 UI 類 PR 必附截圖或影片，審查者先看證據再決定要不要看 diff</label></li>
       <li><input type="checkbox" id="c4e"><label for="c4e">讓核心邏輯可重播（確定性 / 事件記錄），Bug 可重現、Agent 能自行重播驗證</label></li>
       <li><input type="checkbox" id="c4d"><label for="c4d">複雜互動用 <code>/statechart</code> 畫狀態機一併審查</label></li>
@@ -118,6 +122,9 @@
     <ul class="check">
       <li><input type="checkbox" id="c7a"><label for="c7a">確認內迴圈已是高信任（回滾率穩定、PR 都附驗證證據）</label></li>
       <li><input type="checkbox" id="c7b"><label for="c7b">從低風險觸發點開始：Cron、發版後 Fuzz、監控告警 → 自動開修復 PR</label></li>
+      <li><input type="checkbox" id="c7d"><label for="c7d">加發版前 Fuzz 閘門：在隔離 VM 啟動正式建置，讓 Agent 實際操作新功能，沒過不出貨（<a href="factory.html#gate">工廠對談</a>）</label></li>
+      <li><input type="checkbox" id="c7e"><label for="c7e">可觀測性先做「告警 → 派 Agent 重現與修復 → 值班者只審 PR」</label></li>
+      <li><input type="checkbox" id="c7f"><label for="c7f">Agent 改跑雲端：每個專案先設好雲端環境與 secrets，讓過夜、並行任務不受筆電限制</label></li>
       <li><input type="checkbox" id="c7c"><label for="c7c">過夜任務一律記 <code>decisions.tsv</code>，早上用 <code>/show-me-your-work</code> 審計</label></li>
     </ul>
   </div></div>
@@ -134,6 +141,7 @@
         <li>讓寫碼的 Agent 自己審自己的 PR</li>
         <li>用 Prompt 寫流程說明書微操 Agent</li>
         <li>犯一次錯就立規矩（要兩次）</li>
+        <li>產品還沒出貨就先蓋工廠（buy-hard 陷阱）</li>
       </ul>
     </div>
     <div class="card small"><b>一句話總結</b><br>護城河正從「自己手寫每一行」轉向「搭一套確定性環境，讓 Agent 很難寫出垃圾，並且能自己證明它是對的」。</div>
@@ -146,6 +154,7 @@
 ・<a href="https://mp.weixin.qq.com/s/7I8p5lG4q1swF09ELF1jGw">Grok 土豆姐的 Agent 實戰經驗，這套 Harness 已開源！— Ai學習的老章，微信，2026-11-08</a><br>
 ・<a href="https://x.com/poteto/status/2117043478140276847">poteto 的 tibo.dog trivia 推文，X，2026-11-02</a><br>
 ・<a href="https://x.com/MaiYangAI/article/2111603532210299234">非 CS 出身的 Lauren Tan，是怎麼一步步放手給 agent 的 — Mai Yang，X 長文，2026-10-18</a><br>
+・<a href="https://www.youtube.com/watch?v=1eIWOiI2JzY">先別蓋工廠：AI agent 研發團隊該懂的 Software Factory｜Lauren Tan × Matt Palmer，YouTube，2026-12</a><br>
 ・<a href="https://github.com/cursor/plugins/tree/main/pstack">cursor/plugins · pstack（MIT），commit e58dd04，2026-11-19</a><br>
 原始演講：Lauren Tan (poteto)《All Code Is Slop (Except Mine)》，AI Engineer Code Summit。「優化步驟」為依上述內容整理的落地建議。</div></footer>
 <script src="assets/app.js"></script>

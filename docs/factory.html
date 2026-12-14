@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>工廠對談</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="sitenav"><div class="wrap"><a class="brand" href="index.html">All Code Is Slop</a><a class="pg" href="index.html">總覽</a><a class="pg" href="lauren.html">人物與信任</a><a class="pg" href="talk.html">演講重點</a><a class="pg on" href="factory.html">工廠對談</a><a class="pg" href="tibo-14.html">14 條清單</a><a class="pg" href="pstack.html">pstack 開源</a><a class="pg" href="roadmap.html">優化步驟</a><a class="pg" href="ui-verify.html">UI 驗證實作</a></div></div>
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Lauren Tan × Matt Palmer · X 直播對談 · 2026-12</div>
+    <h1>先別蓋工廠<small>AI Agent 研發團隊該懂的 Software Factory</small></h1>
+    <p class="lede">約 93 分鐘的直播對談，只整理<b>和本站其他頁不重複的新觀點</b>：工廠 = 觸發器 + 迴圈、低信任 / 高信任迴圈、「buy-hard」陷阱與 85% 就出貨、金字塔 v2 為什麼說文字規則與人工審查「很貴」、發版前 Fuzz 關卡、語言即 Harness，以及全面改用雲端 Agent。</p>
+    <nav class="toc"><div class="wrap"><a href="#src">來源</a><a href="#loops">觸發器與迴圈</a><a href="#product">先產品</a><a href="#cost">金字塔 v2</a><a href="#gate">發版關卡</a><a href="#leverage">槓桿移動</a><a href="#learn">品味與 DevEx</a><a href="#ops">可觀測性・雲端</a><a href="#bots">Latent Space 補充</a></div></nav>
+  </div>
+</header>
+<main class="wrap">
+<section id="src">
+  <h2><span class="num">00</span>對談資訊與來源可信度</h2>
+  <p class="sub">影片本身沒有可擷取的逐字稿，以下內容依二手整理彙編，數字與做法皆為講者自述。</p>
+  <div class="grid g2">
+    <div class="card small">
+      <b>影片</b><br>
+      ・中文標題版：<a href="https://www.youtube.com/watch?v=1eIWOiI2JzY">先別蓋工廠：AI agent 研發團隊該懂的 Software Factory</a><br>
+      ・原版：<a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k">Software factories, the future of engineering, and mindset with Lauren Tan</a>（Matt Palmer 頻道，長 1:32:41，2026-12-11 上傳；原為 X 直播）<br>
+      ・Matt Palmer 為 Grok Bot 團隊成員、影片創作者（前 Replit DevRel）。
+    </div>
+    <div class="card warn small">
+      <b>可信度說明</b><br>
+      主要依據 <a href="https://github.com/thkt/nareji/blob/main/sources/poteto-software-factories-talk.md">thkt/nareji 的日文整理</a>（根據自動字幕撰寫，未對音檔、無講者標記，<b>最後約 3 分鐘缺漏</b>），並用 Latent Space 訪談的報導與 poteto.fyi 交叉比對。章節時間取自 YouTube 說明欄，是章節起點，不是發言的精確時間。講者的發言可能被張冠李戴。
+    </div>
+  </div>
+  <h3>章節</h3>
+  <div class="tscroll">
+  <table class="tbl">
+    <thead><tr><th>時間</th><th>章節</th><th>本頁位置</th></tr></thead>
+    <tbody>
+      <tr><td class="n">0:00</td><td>Intro（反對的是這個「詞」）</td><td><a href="#loops">01</a></td></tr>
+      <tr><td class="n">2:54</td><td>The future of engineering</td><td><a href="#leverage">05</a></td></tr>
+      <tr><td class="n">10:42</td><td>Taste</td><td><a href="#learn">06</a></td></tr>
+      <tr><td class="n">18:53</td><td>What is a software factory?</td><td><a href="#loops">01</a></td></tr>
+      <tr><td class="n">32:24</td><td>Verification at scale</td><td><a href="#gate">04</a></td></tr>
+      <tr><td class="n">39:25</td><td>The poteto pyramid v2</td><td><a href="#cost">03</a></td></tr>
+      <tr><td class="n">53:54</td><td>DevEx</td><td><a href="#learn">06</a></td></tr>
+      <tr><td class="n">58:38</td><td>Ira Glass</td><td><a href="#learn">06</a></td></tr>
+      <tr><td class="n">1:05:56</td><td>Buyhards</td><td><a href="#product">02</a></td></tr>
+      <tr><td class="n">1:13:03</td><td>Ship at 85%</td><td><a href="#product">02</a></td></tr>
+      <tr><td class="n">1:20:59</td><td>Q&amp;A（雲端 Agent 1:24:56、語言即 Harness 1:27:51）</td><td><a href="#ops">07</a>・<a href="#leverage">05</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="loops">
+  <h2><span class="num">01</span>工廠 = 觸發器 + 迴圈</h2>
+  <p class="sub">Lauren 開場就說「software factory」這個詞太空泛、什麼都能指，聽起來像能花錢買到的東西。她反對的是這個詞，不是自動化本身。</p>
+  <figure class="fig">
+    <svg viewBox="0 0 760 330" role="img" aria-label="低信任迴圈：Agent 寫碼，人類測試與審查再下指令；只把寫碼自動化會變成審一千個爛 PR。高信任迴圈：一句短指令就能合併 PR，這時才加上觸發器">
+      <defs><marker id="f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah"/></marker>
+        <marker id="f1a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" class="ah-acc"/></marker></defs>
+      <rect x="12" y="12" width="360" height="236" rx="12" class="box-bad"/>
+      <text x="192" y="40" text-anchor="middle" class="t-l bad">低信任迴圈：人類在驗證</text>
+      <rect x="40" y="62" width="130" height="46" rx="10" class="box"/><text x="105" y="90" text-anchor="middle" class="t-s">Agent 寫出爛碼</text>
+      <rect x="214" y="62" width="130" height="46" rx="10" class="box"/><text x="279" y="84" text-anchor="middle" class="t-s">人類開 App 測、</text><text x="279" y="100" text-anchor="middle" class="t-s">逐行 Review</text>
+      <rect x="127" y="138" width="130" height="46" rx="10" class="box"/><text x="192" y="166" text-anchor="middle" class="t-s">人類再下指令</text>
+      <line x1="171" y1="85" x2="212" y2="85" class="ln" marker-end="url(#f1)"/>
+      <line x1="279" y1="109" x2="240" y2="137" class="ln" marker-end="url(#f1)"/>
+      <line x1="145" y1="137" x2="110" y2="110" class="ln" marker-end="url(#f1)"/>
+      <text x="192" y="214" text-anchor="middle" class="t-s bad" font-weight="700">只把「寫碼」自動化 → 要審一千個爛 PR</text>
+      <text x="192" y="234" text-anchor="middle" class="t-s mut">（像一間量產劣質 T 恤的工廠）</text>
+
+      <line x1="376" y1="130" x2="384" y2="130" class="ln-acc" marker-end="url(#f1a)"/>
+
+      <rect x="388" y="12" width="360" height="236" rx="12" class="box-good"/>
+      <text x="568" y="40" text-anchor="middle" class="t-l good">高信任迴圈：Agent 自己驗證</text>
+      <rect x="416" y="62" width="130" height="46" rx="10" class="box"/><text x="481" y="90" text-anchor="middle" class="t-s">一句短指令</text>
+      <rect x="590" y="62" width="130" height="46" rx="10" class="box"/><text x="655" y="84" text-anchor="middle" class="t-s">Agent 寫碼＋</text><text x="655" y="100" text-anchor="middle" class="t-s">自跑驗證</text>
+      <rect x="503" y="138" width="130" height="46" rx="10" class="box"/><text x="568" y="166" text-anchor="middle" class="t-s">PR 可直接合併</text>
+      <line x1="547" y1="85" x2="588" y2="85" class="ln" marker-end="url(#f1)"/>
+      <line x1="655" y1="109" x2="616" y2="137" class="ln" marker-end="url(#f1)"/>
+      <text x="568" y="214" text-anchor="middle" class="t-s good" font-weight="700">到這一步，才值得加觸發器</text>
+      <text x="568" y="234" text-anchor="middle" class="t-s mut">Email・Slack・排程・Webhook</text>
+
+      <rect x="12" y="266" width="736" height="52" rx="12" class="box-acc"/>
+      <text x="380" y="290" text-anchor="middle" class="t-m" font-weight="700">工廠 = 觸發器（Trigger）＋ 迴圈（Loop）</text>
+      <text x="380" y="309" text-anchor="middle" class="t-s mut">先提高迴圈品質、讓 Agent 自證，再談吞吐量</text>
+    </svg>
+    <figcaption>依對談中描述的迴圈圖重繪（原圖未直接看到，依口述整理）。「一千個 PR」是比喻，不是實測。「一句話就能合併」是經驗判準，沒有量測方法。</figcaption>
+  </figure>
+  <div class="grid g2">
+    <div class="card small"><b>Lauren 的例子</b><br>Grok Bot 的 routine：收到 Email、Slack 訊息或到了排程時間就啟動 Agent。工廠其實就是自動化。</div>
+    <div class="card small"><b>Matt 的例子</b><br>iOS crash log 經 Webhook 送給 Agent 去修。另一個原則是<b>不留破窗</b>：產出不穩定時別打補丁，要找能持久的修法（Skill、驗證）。</div>
+  </div>
+  <p class="small muted">「先修好內迴圈再自動化」在 <a href="talk.html#results">演講 › 外迴圈</a> 已提過；這場新增的是低 / 高信任迴圈的判準，以及「觸發器 + 迴圈」這個去神秘化的定義。</p>
+</section>
+
+<section id="product">
+  <h2><span class="num">02</span>先有產品，工廠只是副產品</h2>
+  <div class="grid g2">
+    <div class="card"><b>「Buy-hard」陷阱（1:05:56）</b><p class="small">Matt 的比喻：網球還沒打幾場，就先買一堆昂貴球拍。產品都還沒出貨就想蓋 Software Factory，是同一種陷阱（「buy-hard」是直播聊天室觀眾提的詞）。用 Agent 時大家容易沉迷工作流與設定，忘了要的是成果。</p></div>
+    <div class="card"><b>85% 就出貨（1:13:03）</b><p class="small">Matt 很早就給自己定規矩：做到 85% 就發。Lauren 接著說：第一次發佈若不覺得丟臉，就是發太晚了；並引用 Paul Graham 的〈Do Things That Don't Scale〉。</p></div>
+  </div>
+  <h3>順序：出貨 → 收回饋 → 自動化迴圈 → 改善迴圈</h3>
+  <div class="tscroll">
+  <table class="tbl">
+    <thead><tr><th>階段</th><th>做什麼</th><th>何時進到下一步</th></tr></thead>
+    <tbody>
+      <tr><td>1. 出貨</td><td>專心做出有人用的東西，暫時忘掉「工廠」這個詞</td><td>有真實使用者</td></tr>
+      <tr><td>2. 手動回饋迴圈</td><td>手動問使用者、手動派 Agent 修。這本身已經是一種工廠</td><td>真實 Bug 回報湧入，速度變成瓶頸</td></tr>
+      <tr><td>3. 自動化迴圈</td><td>只為縮短回饋迴圈而自動化，例：收到使用者 Email 就由 Agent 開 PR</td><td>迴圈穩定可信</td></tr>
+      <tr><td>4. 改善迴圈</td><td>觀察工廠的錯誤來改進它，就像觀察 Agent 的錯誤來改進環境</td><td>持續</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="quote">工廠是改善產品過程中的副產品，不是目標。</div>
+  <div class="card warn small"><b>同期的 Latent Space 訪談補充：「生產力劇場」（productivity theater）</b><br>被問到「怎樣算走火入魔」時，Lauren 的回答是：精心搭建的工廠去觸發另一套設定，最後什麼也沒產出。判準很簡單：這週有沒有出貨原本想做的東西，還是整週都在調設定？她也承認自己在這類系統上浪費過時間和錢，但視為學習，就像重寫系統：第二版更好是因為學到了東西，不是因為換了語言。</div>
+</section>
+
+<section id="cost">
+  <h2><span class="num">03</span>金字塔 v2：為什麼文字規則與人工審查「很貴」</h2>
+  <p class="sub">常見想像是「工廠 = 一堆 Skills、Evals 和 Rules」。Lauren 說這一層<b>非常貴</b>，並拆成五個成本來源（39:25）。金字塔各層的完整說明見 <a href="talk.html#pyramid">演講 › 信任金字塔</a>。</p>
+  <div class="tscroll">
+  <table class="tbl">
+    <thead><tr><th>成本</th><th>說明</th><th>移到確定性檢查後</th></tr></thead>
+    <tbody>
+      <tr><td>每輪注入</td><td>對話一開始，Harness 就把 AGENTS.md 與 Skill 描述塞進 System Prompt。比喻：1,000 個 Skill 第一句話就吃掉約 10% 上下文，而且是整個 codebase 的每個人一起付</td><td>Lint / 型別不佔上下文</td></tr>
+      <tr><td>Eval 費用</td><td>要知道一條規則有沒有用，得跑 Eval（如 LLM-as-judge）；沒用的話，每次都白付</td><td>檢查會直接報紅，有沒有用一眼可見</td></tr>
+      <tr><td>換模型就重評</td><td>模型一更新，所有文字規則都得重新驗證一次</td><td>CI 結果與模型無關</td></tr>
+      <tr><td>人的時薪</td><td>年薪 ÷ 年工時；認真審一個 PR 花一小時，遠比 Token 貴</td><td>人只抽查驗證產物</td></tr>
+      <tr><td>會被忘記</td><td>Agent 可能忘了某條規則或沒載入某個 Skill；同事的 PR 也不會讀你的 Skill</td><td>CI 不會忘，連同事的 PR 都會攔</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grid g2">
+    <div class="card small"><b>「Token 公主」的自省</b><br>Lauren 坦承她的公司 Token 無上限，她的建議來自這個特權，甚至被叫過「token princess」。正因如此，她更想教大家把東西移到確定性檢查、把成本降下來。</div>
+    <div class="card small"><b>重複工作 → 腳本 / 產生器</b><br>Matt：為了一致設計而反覆呼叫的 Skill，改成工具或腳本。Lauren：用腳本產生樣板，Agent 就不必一再呼叫工具重寫。非程式的知識工作也適用（簡報樣板、固定用語）。</div>
+  </div>
+  <p class="small muted">整理者註：日文整理稱 v2 比舊版「多了驗證層」，但沒說比的是哪一版；本站的演講版金字塔本來就有驗證層，所以 v2 真正的新內容是上面這張成本表。</p>
+</section>
+
+<section id="gate">
+  <h2><span class="num">04</span>規模化驗證：發版前先 Fuzz 正式建置</h2>
+  <div class="grid g2">
+    <div class="card"><b>Fuzz = 真的去用這個 App</b><p class="small">Web App 的入門做法：用 Computer Use 去按按鈕。Grok Bot 客戶端發版前，由一個 Bot 開專案召集 Agent，在各自的 VM 裡啟動<b>正式建置</b>，確認新功能可用、沒有崩潰；<b>只有通過 Fuzz 的建置才會出貨</b>。頻率與抓到的 Bug 數未公開。</p></div>
+    <div class="card"><b>目標要能量測</b><p class="small">「變快 10 倍」不如「等待時間降到十分之一」，Agent 才能自己量起點與終點。自述案例：DB 等待從 100 ms 降到 10 ms，不讀程式碼也能確認。</p></div>
+  </div>
+  <p class="small">Fuzz 覆蓋不了全部，所以再加 Antithesis 的 Bombadil 做 UI 屬性測試（做法見 <a href="ui-verify.html#pbt">UI 驗證實作 › 屬性測試</a>）。Matt 把 Eric S. Raymond 的「given enough eyeballs, all bugs are shallow」改成 <b>given enough tokens</b>（個人觀點，無量測）。</p>
+  <div class="card small"><b>和演講版的差別</b>：<a href="talk.html#results">演講 › 外迴圈</a>描述的是發版<b>之後</b>對全 App 做 Fuzz、自動開修復 PR 並合併；這場講的是發版<b>之前</b>的閘門。兩者可以並存。</div>
+</section>
+
+<section id="leverage">
+  <h2><span class="num">05</span>工程師的槓桿移到哪裡：框架、函式庫與語言</h2>
+  <div class="grid g2">
+    <div class="card"><b>實作能力擴散（2:54）</b><p class="small">像 Roblox 上的實況主自己做遊戲：平台處理語言、函式庫與效能，創作者專注內容。Lauren 預測有品味的使用者與產品工程師的差距會縮小，一年內會有更多有趣的軟體出自從沒寫過程式的人（個人預測）。</p></div>
+    <div class="card"><b>槓桿往下沉</b><p class="small">工程師的價值移到「讓非工程師預設寫不出爛軟體」的那一層。例：Grok Bot 團隊的框架 Dune 把工程師的偏好編碼進去，設計師與 PM 也能出功能而不弄壞東西（Dune 細節見 <a href="talk.html#codebase">演講 › 程式碼庫</a>）。</p></div>
+  </div>
+  <div class="quote">語言也是一種 Harness：它決定 Agent 能做什麼。Rust 讓 Agent 寫出記憶體安全的程式；做音樂 App，可以設計一套名詞、動詞都很細的 DSL。（Q&amp;A 1:27:51，逐字稿在這段回答中途斷掉）</div>
+</section>
+
+<section id="learn">
+  <h2><span class="num">06</span>學習、詞彙、品味與 DevEx</h2>
+  <div class="grid g2">
+    <div class="card small"><b>取得知識的等待趨近於零（10:42）</b><br>Matt：想學什麼隨時能學，可以快速在技術棧上下移動。Lauren：可以請 Agent 用你的程度解釋（「像對五歲小孩講」「畫成漫畫」）。</div>
+    <div class="card small"><b>能要求的東西受限於詞彙</b><br>沒有框架經驗就不知道術語，也就說不出想要什麼；Agent 可以反過來教你這些詞。Matt：border radius、影片剪輯術語這類共同詞彙讓指令更清楚。</div>
+    <div class="card small"><b>品味 = 犯很多錯</b><br>觀眾說「品味就是不犯錯」，Lauren 的看法相反：培養品味要犯大量的錯，想學就把一個東西做一千遍。</div>
+    <div class="card small"><b>Ira Glass〈The Gap〉（58:38）</b><br>入行頭幾年，你的品味高於你的作品，失望是正常的；跨過去的唯一方法是大量產出。Lauren 在畫面上展示並朗讀這段文字，Matt 談「允許自己先爛一陣子」。</div>
+  </div>
+  <h3>DevEx 三要素同樣適用於 Agent（53:54）</h3>
+  <p class="small">Matt 引用一篇談開發者體驗的舊文：<b>心流（flow state）、回饋迴圈（feedback loops）、認知負荷（cognitive load）</b>，並說這套框架對 Agent 一樣成立。進步速度取決於回饋的速度與次數：給 Agent 人類用的工具（Cloudflare、PlanetScale 的 log），用形式化檢查與測試縮短迴圈。Lauren 的比喻：騎腳踏車練習馬上有結果，大學考試要等很久才知道。對應 pstack 原則「Never Block on the Human」。</p>
+</section>
+
+<section id="ops">
+  <h2><span class="num">07</span>可觀測性與全雲端 Agent</h2>
+  <div class="grid g2">
+    <div class="card"><b>可觀測性 = 監控 + 告警（47:39）</b><p class="small">Lauren 說這個詞聽起來很大，其實就是監控與告警。Sentry / Datadog 的 crash 變多時，由 Grok Bot 盯著並派 Agent 調查；迴圈夠好就能重現並修好，值班的人只審 PR。Matt 的例子：關鍵路徑掛 Cloudflare 規則，偵測到異常（例如有 Bot 狂打某個 endpoint）就啟動雲端 Agent 查 log 與覆蓋率。</p><p class="small muted">非軟體例子：汽車維修廠記錄每一步（到店、接車、說明、診斷、維修）的時間，Bot 每天做摘要，並調查等候變長的日子。</p></div>
+    <div class="card"><b>全部改用雲端 Agent（1:24:56）</b><p class="small">Matt：幾乎都在雲端跑，可以跑通宵、中午闔上筆電也不會停、能成群並行，也不受電池限制。每個專案的第一步是在 Grok Build 設好環境與 secrets，讓雲端 Agent 有和本機一樣的工具。</p><p class="small">Lauren：頭幾個月不信任雲端、只用本機；最近幾個月全面改成雲端，已經不用本機 Agent。原因是能批次管理、筆電不發燙、不會被 worktree 吃滿硬碟。偶爾在本機跑，人一離開就沒辦法接手，所以她稱這種感覺為「cloud FOMO」。</p></div>
+  </div>
+</section>
+
+<section id="bots">
+  <h2><span class="num">08</span>同期補充：Latent Space〈Why AI Agents Are Turning Into Bots〉</h2>
+  <p class="sub">同兩人 12/4 的 Podcast（約 1 小時），主題偏產品與 Bot 使用，這裡只摘和研發團隊有關的部分。</p>
+  <div class="tscroll">
+  <table class="tbl">
+    <thead><tr><th>主題</th><th>重點</th></tr></thead>
+    <tbody>
+      <tr><td>PR 數字的真相</td><td>「上個月 11,000 個 PR，不代表 11,000 個新功能」，新功能不到 20%，其餘是打磨、可靠性、效能與 Bug 修復。功能藏在 feature flag 後，沒有內部採用就不上線，也常有功能被下架。（Pragmatic Engineer 寫作「約 10,000 / 月」，兩邊數字不一）</td></tr>
+      <tr><td>瓶頸變成意圖</td><td>Agent 預設已能寫出好程式碼，瓶頸變成「它是否理解你要什麼」。Lauren 最愛的 Skill 只有一句：<code>in your own words</code>，讓 Agent 先用自己的話重述需求。</td></tr>
+      <tr><td>Skill 都是 Bug 修補</td><td>Matt：「System prompt 和 Skill 全都只是 bug fix。」實務上 Skill 約 100 個就到上限；pstack 用 <code>disable-model-invocation</code> 讓 Skill 改成手動呼叫。把一堆 bug 清單寫成 Skill 是過度擬合，應該提煉成不變的原則。Lauren 甚至預期一兩年內 pstack 會消失。</td></tr>
+      <tr><td>Eval 方法</td><td>先和使用者訂評分標準，跑 LLM-as-judge，再用<b>不同家族</b>的模型交叉評審，因為模型偏好同家族的輸出。只有常駐 Skill 才值得做客觀 Eval。</td></tr>
+      <tr><td>Bot 有自己的電腦</td><td>每個 Grok Bot 都有自己的 VM，「有了自己的電腦，就更像同事」。多人協作的弱點是模型不擅長理解身分：分不清誰在說話，也抓不到社交線索。</td></tr>
+      <tr><td>採用階梯（Matt）</td><td>1. 接 3 個以上資料源來問問題 → 2. 檢視每天的工作，問 Bot 能不能代勞 → 3. 多個 Bot 互相交接 → 4. 端到端自主。多數人卡在第 1 級。</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="apply">
+  <h2><span class="num">09</span>對團隊的意義：本場新增的可執行項</h2>
+  <div class="card"><ul>
+    <li><b>先問「我們的迴圈是低信任還是高信任？」</b>：一句短指令能不能產出可直接合併的 PR？不能的話，任何觸發器都先別接。</li>
+    <li><b>還在找 PMF 的產品不蓋工廠</b>：85% 就出貨，先手動跑回饋迴圈，等回饋速度成為瓶頸才自動化。</li>
+    <li><b>每條文字規則都要算成本</b>：每輪注入、Eval、換模型重評、會被忘記。能轉成 Lint、型別、腳本或產生器的，就不要留在 Prose。</li>
+    <li><b>加一道發版前 Fuzz 閘門</b>：在隔離環境啟動正式建置，讓 Agent 實際操作新功能，沒過就不出貨。</li>
+    <li><b>派工目標寫成可量測的數字</b>：寫「等待降到 10 ms」，不要寫「變快很多」。</li>
+    <li><b>可觀測性先從「告警 → 派 Agent 調查 → 值班者審 PR」開始</b>。</li>
+    <li><b>Agent 盡量在雲端跑</b>：每個專案先把環境與 secrets 設好。</li>
+  </ul></div>
+  <p class="small">這些項目已併入 <a href="roadmap.html">優化步驟</a> 的對應 Phase。</p>
+</section>
+<div class="pager"><a href="talk.html"><small>← 上一頁</small>演講重點</a><a class="next" href="tibo-14.html"><small>下一頁 →</small>14 條清單</a></div>
+</main>
+<footer><div class="wrap">資料來源：<br>
+・<a href="https://www.youtube.com/watch?v=1eIWOiI2JzY">先別蓋工廠：AI agent 研發團隊該懂的 Software Factory｜Lauren Tan × Matt Palmer，YouTube</a><br>
+・<a href="https://www.youtube.com/watch?v=7_kbBlaCQ9k">Software factories, the future of engineering, and mindset with Lauren Tan — Matt Palmer，YouTube，2026-12-11</a><br>
+・<a href="https://github.com/thkt/nareji/blob/main/sources/poteto-software-factories-talk.md">thkt/nareji · poteto-software-factories-talk.md（日文整理，依自動字幕），2026-12-12</a><br>
+・<a href="https://finance.biggo.com/podcast/83b2241759df3e85">Why AI Agents Are Turning Into Bots — Lauren Tan &amp; Matt Palmer｜Latent Space（BigGo 摘要），2026-12-04</a><br>
+・<a href="https://finance.biggo.com/news/83b2241759df3e85">Cursor's Lauren Tan: 11,000 Pull Requests a Month, but Fewer Than 20% Are New Features — BigGo</a><br>
+・<a href="https://newsletter.pragmaticengineer.com/p/what-is-a-software-factory">What's a "software factory" anyway? — Gergely Orosz，The Pragmatic Engineer，2026-12-08</a><br>
+・<a href="https://poteto.fyi/en/">poteto.fyi（非官方整理）</a><br>
+本頁為二手整理的再整理，未對照原始音檔；數字與做法皆為講者自述。</div></footer>
+<script src="assets/app.js"></script>
+</body>
+</html>
